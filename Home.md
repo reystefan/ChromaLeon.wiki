@@ -1,0 +1,36 @@
+# Fork Branches Overview
+
+Reference guide for the branches maintained in this fork of [Fabito02/ChromaLeon](https://github.com/Fabito02/ChromaLeon) (upstream base: `v2.5.2`).
+
+| Branch | Base | Status | Features & Summary |
+| :--- | :--- | :--- | :--- |
+| [`main`](https://github.com/reystefan/ChromaLeon/tree/main) | `v2.5.2` | Clean fork base | Independent **Accent** and **Window Tint** colors with zero edits to `templates/shell/`, compact `Adw.ToggleGroup` selector (`Accent \| Window Tint`), `tint-color` falling back to active accent by default, `GNOME Colors` scoped to accent only (keeping Window Tint customizable), and fix for black icons with GNOME color names (`resolveColorHex`). |
+| [`feat/independent-tint-color`](https://github.com/reystefan/ChromaLeon/tree/feat/independent-tint-color) | `v2.5.2` | Open upstream PR | Original independent Accent & Window Tint PR submitted to `Fabito02/ChromaLeon` (kept untouched for PR review). |
+| [`feat/auto-dominant-tint`](https://github.com/reystefan/ChromaLeon/tree/feat/auto-dominant-tint) | `main` | Prototype shared on PR | Adds optional **Automatic Dominant Tint** toggle (*Preferences → Tint GNOME*): extracts hue families using average-RGB buckets, pairs 1st dominant family (Window Tint) with a distinct secondary/vibrant family (`>= 40°`, Accent), snaps both to the 8 main native palette swatches, versions cache automatically, and fixes the `WallpaperPage` vs. `extension.js` wallpaper-change race condition. |
+| [`fix/darker-tint-contrast`](https://github.com/reystefan/ChromaLeon/tree/fix/darker-tint-contrast) | `v2.5.2` | Standalone experiment | Recalibrates **Darker Tint** surface contrast across GTK4, GTK3, GNOME Shell, and panel using a constant perceptual OKLab lightness shift (`ΔL = -0.0751`, anchored at `#222226 → #111113`), preserving standard GNOME's visual hierarchy between background, sidebar, and popovers. |
+| [`feat/dark-tint-levels`](https://github.com/reystefan/ChromaLeon/tree/feat/dark-tint-levels) | `fix/darker-tint-contrast` | Standalone experiment | Replaces the boolean *Darker Tint* switch with a 3-level **Dark Tint Level** selector (*Default* / *Darker* [OKLab] / *Darkest* [classic `÷ 2`]), generated dynamically at runtime (`utils/darkTintUtils.js`), removing ~3,800 lines of duplicated `*_darker_*` templates and migrating legacy `darker = true` users automatically to *Darkest*. |
+| [`feat/auto-dominant-tint-dark-levels`](https://github.com/reystefan/ChromaLeon/tree/feat/auto-dominant-tint-dark-levels) | `feat/auto-dominant-tint` | Combined build (daily testing) | Combines `feat/auto-dominant-tint` (independent colors + compact UI + automatic pairing) with `feat/dark-tint-levels` (3-level dynamic Dark Tint). |
+
+## Branch Tree
+
+```text
+v2.5.2 (upstream)
+├── feat/independent-tint-color          (upstream PR)
+├── main                                 (clean independent tint base + ToggleGroup UI)
+│   └── feat/auto-dominant-tint          (+ Automatic Dominant Tint prototype)
+│       └── feat/auto-dominant-tint-dark-levels  (+ 3-level dynamic Dark Tint)
+└── fix/darker-tint-contrast             (OKLab recalibration on static darker templates)
+    └── feat/dark-tint-levels            (3-level dynamic Dark Tint, removes duplicated templates)
+```
+
+## Quick Local Install (any branch)
+
+```bash
+git clone -b <branch-name> https://github.com/reystefan/ChromaLeon
+rm -rf ~/.local/share/gnome-shell/extensions/user-accent-colors@fabito02
+mv ChromaLeon ~/.local/share/gnome-shell/extensions/user-accent-colors@fabito02
+glib-compile-schemas ~/.local/share/gnome-shell/extensions/user-accent-colors@fabito02/schemas/
+gnome-extensions enable user-accent-colors@fabito02
+```
+
+Then log out and back in (Wayland) or restart GNOME Shell (`Alt + F2` → `r` on X11).
