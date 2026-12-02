@@ -9,7 +9,7 @@ Reference guide for the branches maintained in this fork of [Fabito02/ChromaLeon
 | [`feat/auto-dominant-tint`](https://github.com/reystefan/ChromaLeon/tree/feat/auto-dominant-tint) | `main` | Prototype shared on PR | Adds optional **Automatic Dominant Tint** toggle (*Preferences → Tint GNOME*): extracts hue families using average-RGB buckets, pairs 1st dominant family (Window Tint) with a distinct secondary/vibrant family (`>= 40°`, Accent), snaps both to the 8 main native palette swatches, versions cache automatically, and fixes the `WallpaperPage` vs. `extension.js` wallpaper-change race condition. |
 | [`fix/darker-tint-contrast`](https://github.com/reystefan/ChromaLeon/tree/fix/darker-tint-contrast) | `v2.5.2` | Standalone experiment | Recalibrates **Darker Tint** surface contrast across GTK4, GTK3, GNOME Shell, and panel using a constant perceptual OKLab lightness shift (`ΔL = -0.0751`, anchored at `#222226 → #111113`), preserving standard GNOME's visual hierarchy between background, sidebar, and popovers. |
 | [`feat/dark-tint-levels`](https://github.com/reystefan/ChromaLeon/tree/feat/dark-tint-levels) | `fix/darker-tint-contrast` | Standalone experiment | Replaces the boolean *Darker Tint* switch with a 3-level **Dark Tint Level** selector (*Default* / *Darker* [OKLab] / *Darkest* [classic `÷ 2`]), generated dynamically at runtime (`utils/darkTintUtils.js`), removing ~3,800 lines of duplicated `*_darker_*` templates and migrating legacy `darker = true` users automatically to *Darkest*. |
-| [`feat/auto-dominant-tint-dark-levels`](https://github.com/reystefan/ChromaLeon/tree/feat/auto-dominant-tint-dark-levels) | `feat/auto-dominant-tint` | Combined build (daily testing) | Combines `feat/auto-dominant-tint` (independent colors + compact UI + automatic pairing) with `feat/dark-tint-levels` (3-level dynamic Dark Tint). |
+| [`feat/auto-dominant-tint-dark-levels`](https://github.com/reystefan/ChromaLeon/tree/feat/auto-dominant-tint-dark-levels) | `feat/auto-dominant-tint` | Combined build (daily testing) | Combines `feat/auto-dominant-tint` (independent colors + compact UI + automatic pairing) with `feat/dark-tint-levels` (3-level dynamic Dark Tint), plus OKLab neutral base calibration (`a=0, b=0`), midtone compression (`0.55`), and elevated Shell/GTK surface tint boosts (see [[Darker Mode Color Calibration Guide|Darker-Mode-Color-Calibration-Guide]]). |
 
 ## Branch Tree
 
@@ -34,3 +34,7 @@ gnome-extensions enable user-accent-colors@fabito02
 ```
 
 Then log out and back in (Wayland) or restart GNOME Shell (`Alt + F2` → `r` on X11).
+
+## Guides & Technical Notes
+
+- [[Darker Mode Color Calibration Guide (PT-BR)|Darker-Mode-Color-Calibration-Guide]] — Complete breakdown of the OKLab recalibration, neutral undertone removal, midtone compression, and elevated Shell/GTK tint boosts, with a reimplementation checklist for future ChromaLeon releases.
