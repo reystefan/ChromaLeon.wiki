@@ -1,6 +1,6 @@
 # Fork Branches Overview
 
-Reference guide for the branches maintained in this fork of [Fabito02/ChromaLeon](https://github.com/Fabito02/ChromaLeon) (upstream base: `v2.5.2`).
+Reference guide for the branches maintained in this fork of [Fabito02/ChromaLeon](https://github.com/Fabito02/ChromaLeon) (upstream base: `v2.5.2`, with `v2.5.3` fixes ported to recent combined branches).
 
 | Branch | Base | Status | Features & Summary |
 | :--- | :--- | :--- | :--- |
@@ -9,18 +9,20 @@ Reference guide for the branches maintained in this fork of [Fabito02/ChromaLeon
 | [`feat/auto-dominant-tint`](https://github.com/reystefan/ChromaLeon/tree/feat/auto-dominant-tint) | `main` | Prototype shared on PR | Adds optional **Automatic Dominant Tint** toggle (*Preferences → Tint GNOME*): extracts hue families using average-RGB buckets, pairs 1st dominant family (Window Tint) with a distinct secondary/vibrant family (`>= 40°`, Accent), snaps both to the 8 main native palette swatches, versions cache automatically, and fixes the `WallpaperPage` vs. `extension.js` wallpaper-change race condition. |
 | [`fix/darker-tint-contrast`](https://github.com/reystefan/ChromaLeon/tree/fix/darker-tint-contrast) | `v2.5.2` | Standalone experiment | Recalibrates **Darker Tint** surface contrast across GTK4, GTK3, GNOME Shell, and panel using a constant perceptual OKLab lightness shift (`ΔL = -0.0751`, anchored at `#222226 → #111113`), preserving standard GNOME's visual hierarchy between background, sidebar, and popovers. |
 | [`feat/dark-tint-levels`](https://github.com/reystefan/ChromaLeon/tree/feat/dark-tint-levels) | `fix/darker-tint-contrast` | Standalone experiment | Replaces the boolean *Darker Tint* switch with a 3-level **Dark Tint Level** selector (*Default* / *Darker* [OKLab] / *Darkest* [classic `÷ 2`]), generated dynamically at runtime (`utils/darkTintUtils.js`), removing ~3,800 lines of duplicated `*_darker_*` templates and migrating legacy `darker = true` users automatically to *Darkest*. |
-| [`feat/auto-dominant-tint-dark-levels`](https://github.com/reystefan/ChromaLeon/tree/feat/auto-dominant-tint-dark-levels) | `feat/auto-dominant-tint` | Combined build (daily testing) | Combines `feat/auto-dominant-tint` (independent colors + compact UI + automatic pairing) with `feat/dark-tint-levels` (3-level dynamic Dark Tint), plus OKLab neutral base calibration (`a=0, b=0`), midtone compression (`0.55`), and elevated Shell/GTK surface tint boosts (see [[Darker Mode Color Calibration Guide|Darker-Mode-Color-Calibration-Guide]]). |
+| [`feat/auto-dominant-tint-dark-levels`](https://github.com/reystefan/ChromaLeon/tree/feat/auto-dominant-tint-dark-levels) | `feat/auto-dominant-tint` | Combined build (3-level) | Combines `feat/auto-dominant-tint` (independent colors + compact UI + automatic pairing) with `feat/dark-tint-levels` (3-level dynamic Dark Tint), plus OKLab neutral base calibration (`a=0, b=0`), midtone compression (`0.55`), elevated Shell/GTK surface tint boosts (see [[Darker Mode Color Calibration Guide|Darker-Mode-Color-Calibration-Guide]]), and upstream `v2.5.3` fixes (light Shell `color-scheme` sync `#95` and Nautilus wallpaper replacement detection via `Gio.FileMonitor` `#117`). |
+| [`feat/dark-tint-slider`](https://github.com/reystefan/ChromaLeon/tree/feat/dark-tint-slider) | `feat/auto-dominant-tint-dark-levels` | Active build (daily testing) | Replaces the 3-level dropdown with a continuous **Dark Tint Intensity** slider (`0–100%`, steps of `5`, 250ms debounced sync) with compact labeled marks at **Default (`0%`)**, **Darker (`40%`)**, **Darkest (`75%`)**, and **OLED (`100%`)**, plus automatic migration from legacy `darker` / `dark-tint-level` keys. Uses a unified piecewise OKLab lightness curve across `0–100%` (reaching near-black OLED surfaces while preserving container separation), neutralizes Adwaita's cool undertone (`a=0, b=0`) across the entire range including `0%`, scales elevated Shell/GTK tint boosts continuously, restores native GTK4 `@accent_bg_color` fallback when `gnome-colors` is active with an empty `tint-color`, and isolates `persistent-choices` cache syncing so switching between *Accent* and *Window Tint* tabs does not overwrite saved choices. |
 
 ## Branch Tree
 
 ```text
 v2.5.2 (upstream)
-├── feat/independent-tint-color          (upstream PR)
-├── main                                 (clean independent tint base + ToggleGroup UI)
-│   └── feat/auto-dominant-tint          (+ Automatic Dominant Tint prototype)
-│       └── feat/auto-dominant-tint-dark-levels  (+ 3-level dynamic Dark Tint)
-└── fix/darker-tint-contrast             (OKLab recalibration on static darker templates)
-    └── feat/dark-tint-levels            (3-level dynamic Dark Tint, removes duplicated templates)
+├── feat/independent-tint-color                 (upstream PR)
+├── main                                        (clean independent tint base + ToggleGroup UI)
+│   └── feat/auto-dominant-tint                 (+ Automatic Dominant Tint prototype)
+│       └── feat/auto-dominant-tint-dark-levels (+ 3-level dynamic Dark Tint + upstream v2.5.3 fixes)
+│           └── feat/dark-tint-slider           (+ continuous 0–100% OKLab slider + OLED + GTK4/cache fixes)
+└── fix/darker-tint-contrast                    (OKLab recalibration on static darker templates)
+    └── feat/dark-tint-levels                   (3-level dynamic Dark Tint, removes duplicated templates)
 ```
 
 ## Quick Local Install (any branch)
