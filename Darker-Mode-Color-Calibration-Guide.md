@@ -127,6 +127,7 @@ Se uma nova versão oficial do ChromaLeon alterar a extração de cores ou a est
        rawCss = applyDarkTintIntensity(rawCss, darkTintIntensity);
      }
      ```
+   - **Submenus dos Quick Settings (`.quick-toggle-menu .popup-menu-item`):** opcionalmente anexar os overrides translúcidos `QUICK_TOGGLE_MENU_ITEM_HOVER_DARK` (`rgba(255, 255, 255, 0.10)` / `0.16`) e `QUICK_TOGGLE_MENU_ITEM_HOVER_LIGHT` (`rgba(0, 0, 0, 0.08)` / `0.14`) ao final de `cssDark` e `cssLight` para manter contraste claro no hover/active sem editar `templates/shell/`.
 4. **UI e GSettings (opcional):**
    - Para manter o slider contínuo: adicione `dark-tint-intensity` (`range 0..100`, default `0`) em `schemas/org.gnome.shell.extensions.chromaleon.gschema.xml`, o `Gtk.Scale` com marcações em `ui/preferencesPage.js` (e estilos compactos em `prefs.css`), além da migração única das chaves legadas `darker` / `dark-tint-level` no `enable()` de `extension.js`.
    - Se preferir não mexer na UI/schema oficial: basta mapear o switch booleano `darker === true` para `DARK_TINT_DARKER` (`40`) e `false` para `DARK_TINT_DEFAULT` (`0`).
@@ -146,3 +147,4 @@ Se uma nova versão oficial do ChromaLeon alterar a extração de cores ou a est
 - `2c28886`: curva OKLab contínua `0–100%`, `getDarkPanelColors()`, `getDarkTintBoostWeight()`, classificação de boost nas cores originais do Adwaita, slider `Gtk.Scale` em `ui/preferencesPage.js` e migração automática de `darker` / `dark-tint-level`.
 - `0b903b9`: marcações compactas no slider e rótulo `OLED` em `100%`.
 - `17e65de`: neutralização contínua do subtom frio também em `0%` (`Default`), eliminando o salto de temperatura entre `0%` e `5%`.
+- `07b41e0`: override translúcido de hover/active em `.quick-toggle-menu .popup-menu-item` no `utils/themeUtils.js` (dark e light), melhorando o contraste nos submenus dos Quick Settings sem editar `templates/shell/`.
